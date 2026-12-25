@@ -13,10 +13,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Unzip update
         run: |
-          if [ -f Framest-story.zip ]; then
-            unzip -oq Framest-story.zip
-            cp -r Framest-main/app/. app/
-          fi
+          unzip -oq Framest*.zip
+          cp -r Framest-main/. .
+          ls
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
