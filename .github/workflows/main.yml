@@ -1,0 +1,35 @@
+name: Build FrameStudio Native APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Unzip update
+        run: |
+          if [ -f Framest-story.zip ]; then
+            unzip -oq Framest-story.zip
+            cp -r Framest-main/app/. app/
+          fi
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrameStudio-Native-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
